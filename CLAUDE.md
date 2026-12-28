@@ -55,9 +55,20 @@ release recap. This file is the operational "house rules."
 - Signing keystore: `mobile/android/key.jks` (gitignored), alias **`swimmich`**.
 - App id **`app.swimmich`**; launcher label **Swimmich**. Kotlin namespace stays
   `app.alextran.immich`. **Do not** rename the Dart package `immich_mobile` (breaks imports).
-- Per release: bump `mobile/pubspec.yaml` `+build` number, then
-  `flutter build apk --release` → `mobile/build/app/outputs/flutter-apk/app-release.apk`.
-- Distribute via **Firebase App Distribution**, project `swimmich-afe59` (free Spark plan).
+- Per release: bump `mobile/pubspec.yaml` `+build` number (without it B-Store offers no
+  update), then `flutter build apk --release` →
+  `mobile/build/app/outputs/flutter-apk/app-release.apk`. After the Flutter SDK folder
+  moves or changes, run `flutter pub get` first (a stale `.dart_tool/package_config.json`
+  fails the release build).
+- Distribute via **B-Store** (Basil's own app store on his phone and tablet, repo
+  `GreatToubib/b-store-app`, clone `C:\Users\basil\PycharmProjects\b-store-app`). From that
+  clone, on an up-to-date `main`: `python tool/publish.py --dry-run "<path to app-release.apk>"`,
+  and when the dry run is right, the same without `--dry-run`.
+  - **Never change the signing key:** its certificate is built into B-Store
+    (`app/src/main/assets/own_certificates.json`), and Android refuses an update signed
+    with another key.
+  - Swimmich keeps its own server and login: B-Store's shared account is not used.
+- Also distributed via **Firebase App Distribution**, project `swimmich-afe59` (free Spark plan).
 
 ## Known gotchas
 - `androidx.glance`: the fork's manual `resolutionStrategy` pin was **removed** in
