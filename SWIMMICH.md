@@ -41,14 +41,17 @@ the Contabo VPS on 2026-10-01; a test stack can be brought up next to it on dema
   `mobile/lib/pages/sort/sort_source_sheet.dart`,
   `mobile/lib/providers/{sort_queue,sort_filter,quick_pick,local_delete_queue}.provider.dart`.
 
-## Release status (Android only, Firebase App Distribution)
+## Release status (Android only, B-Store and Firebase App Distribution)
 - ✅ **Rebrand merged** (PR #9): `applicationId app.swimmich` (Kotlin namespace
   left as `app.alextran.immich`), launcher label "Swimmich"/"Swimmich-Debug".
   Coexists with a real Immich install.
 - ✅ **Signing keystore** at `mobile/android/key.jks` (gitignored), alias
   `swimmich`. **Must stay backed up — lost key = no in-place updates ever.**
-- ✅ **Signed release APK** built (172 MB, version `2.7.5+3047`), verified
-  `CN=Swimmich` (V2 signature). At `mobile/build/app/outputs/flutter-apk/app-release.apk`.
+- ✅ **Signed release APK**, `CN=Swimmich`. Built at
+  `mobile/build/app/outputs/flutter-apk/app-release.apk`.
+- ✅ **B-Store** (since 2026-12-28): version `3.2.4+3020499` is in Basil's B-Store, which
+  lists, installs and updates it on his phone and tablet. How to publish: `CLAUDE.md`,
+  "Android release".
 - 🔄 **Firebase App Distribution** — project `swimmich-afe59` (free Spark plan);
   Android app registered as `app.swimmich`. **In progress:** add the `family`
   tester group + upload the APK via the console (drag-and-drop; no Node/npm
@@ -59,11 +62,14 @@ the Contabo VPS on 2026-10-01; a test stack can be brought up next to it on dema
 ## On-disk relocation (2026-05)
 Moved from `C:\Users\basil\Swimmich-flutter\…` to:
 - Repo: `C:\Users\basil\dev\Swimmich Stack\Swimmich app`
-- Flutter SDK: `C:\Users\basil\dev\dev tools\flutter`
+- Flutter SDK: `C:\Users\basil\dev\dev-tools\flutter` (folder `dev tools` renamed to
+  `dev-tools` on 2026-07-27)
 PATH and `mobile/android/local.properties` were updated to the new SDK path.
 
 ## Next steps
 1. Finish Firebase upload + distribute to the `family` group.
 2. Verify install on phone (`adb install -r app-release.apk` or via the App
    Tester app); confirm "Swimmich" launcher, login to the public URL, sort deck works.
-3. Per future release: bump `pubspec.yaml` `+build` → `flutter build apk --release` → re-upload.
+3. Per future release: bump `pubspec.yaml` `+build` → `flutter build apk --release` →
+   publish in B-Store (`tool/publish.py`, dry run first; see `CLAUDE.md`), same signing key
+   as always; re-upload to Firebase if it is used.
